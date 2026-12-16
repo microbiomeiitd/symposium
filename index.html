@@ -6,6 +6,20 @@
 <title>3rd International Symposium on Microbiomes for Climate Resilient Agriculture</title>
 <meta name="description" content="3rd International Symposium on Microbiomes for Climate Resilient Agriculture — 20 February 2027, IIT Delhi.">
 
+<!--
+================================================================
+  EDIT ME  —  everything you'll likely change is listed here.
+  Search the file for each tag in [brackets] to find the spot.
+================================================================
+  [REG-LINK]      Google Form registration URL
+  [SCHEDULE-LINK] Google Doc schedule URL  (set the doc's sharing to
+                  "Anyone with the link -> Viewer", or visitors get blocked)
+  [EMAIL]         Contact email address
+  [DEADLINE]      Abstract / registration deadline
+  [SPEAKER-*]     Speaker names & affiliations
+  [ABOUT]         About-the-symposium text
+================================================================
+-->
 
 <style>
   :root{
@@ -87,6 +101,7 @@
   .spk .aff{color:var(--muted);font-size:.92rem}
   .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
   .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:680px;margin:0 auto}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   .group-gap{margin-top:52px}
 
   /* ---------- Cards row (schedule / register) ---------- */
@@ -133,7 +148,7 @@
 
   /* ---------- Responsive ---------- */
   @media(max-width:820px){
-    .grid4{grid-template-columns:repeat(2,1fr)}
+    .grid4,.grid3{grid-template-columns:repeat(2,1fr)}
     .cards,.venue-grid,.date-grid{grid-template-columns:1fr}
     nav ul{display:none;position:absolute;top:58px;right:0;left:0;background:#fff;
        flex-direction:column;gap:0;border-bottom:1px solid #e7efe9;padding:8px 0}
@@ -144,7 +159,7 @@
     .ack-row{gap:30px}
     .ack-row img{height:48px}
   }
-  @media(max-width:480px){ .grid4,.grid2{grid-template-columns:1fr} }
+  @media(max-width:480px){ .grid4,.grid3,.grid2{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -190,9 +205,7 @@
     <h2>About the Symposium</h2>
     <!-- [ABOUT] -->
     <p>Microbiomes play a vital role in mitigating the impacts of climate change on agriculture by enhancing soil health, promoting plant growth, and improving crop resilience to environmental stresses.</p>
-    <p>The 3rd International Symposium on Microbes for Climate-Resilient Agriculture will bring together researchers and experts to share recent advances, exchange scientific insights,
-    and explore emerging research directions through a series of talks, interactive discussions, and poster presentations. The symposium aims to foster scientific exchange and encourage
-    collaborative approaches towards harnessing microbial potential for climate-resilient agriculture.</p>
+    <p>The 3rd International Symposium on Microbes for Climate-Resilient Agriculture will bring together researchers and experts to share recent advances, exchange scientific insights, and explore emerging research directions through a series of talks, interactive discussions, and poster presentations. The symposium aims to foster scientific exchange and encourage collaborative approaches towards harnessing microbial potential for climate-resilient agriculture.</p>
   </div>
 </section>
 
@@ -216,27 +229,30 @@
     <h2>Distinguished Speakers</h2>
     <div class="grid4" style="margin-top:28px">
       <!-- [SPEAKER-1] -->
-      <div class="spk"><div class="avatar"><img src="janet-jansson.jpg" alt="Janet Jansson"></div>
+      <div class="spk"><div class="avatar"><img src="janet-jansson.jpg?v=3" alt="Janet Jansson"></div>
         <h3>Janet Jansson</h3><p class="aff">PNNL, USA</p></div>
       <!-- [SPEAKER-2] -->
-      <div class="spk"><div class="avatar"><img src="brajesh-singh.jpg" alt="Brajesh Singh"></div>
-        <h3>Brajesh Singh</h3><p class="aff">UWA, Australia</p></div>
-      <!-- [SPEAKER-3] -->
       <div class="spk"><div class="avatar"><img src="d-balachandar.jpg" alt="D. Balachandar"></div>
         <h3>D. Balachandar</h3><p class="aff">TNAU, India</p></div>
+      <!-- [SPEAKER-3] -->
+      <div class="spk"><div class="avatar"><img src="brajesh-singh.jpg" alt="Brajesh Singh"></div>
+        <h3>Brajesh Singh</h3><p class="aff">UWA, Australia</p></div>
       <!-- [SPEAKER-4] -->
       <div class="spk"><div class="avatar"><img src="minakshi-grover.jpg" alt="Minakshi Grover"></div>
         <h3>Minakshi Grover</h3><p class="aff">ICAR-IARI, India</p></div>
     </div>
 
     <h2 class="group-gap">Convenors</h2>
-    <div class="grid2" style="margin-top:28px">
+    <div class="grid3" style="margin-top:28px">
       <!-- [CONVENOR-1] -->
       <div class="spk"><div class="avatar"><img src="shilpi-sharma.jpg" alt="Shilpi Sharma"></div>
         <h3>Shilpi Sharma</h3><p class="aff">IIT Delhi, India</p></div>
       <!-- [CONVENOR-2] -->
-      <div class="spk"><div class="avatar"><img src="lori-hoagland.jpg" alt="Lori Hoagland"></div>
+      <div class="spk"><div class="avatar"><img src="lori-hoagland.jpg?v=2" alt="Lori Hoagland"></div>
         <h3>Lori Hoagland</h3><p class="aff">Purdue University, USA</p></div>
+      <!-- [CONVENOR-3] -->
+      <div class="spk"><div class="avatar"><img src="garima-rani.jpg" alt="Garima Rani"></div>
+        <h3>Garima Rani</h3><p class="aff">IIT Delhi, India</p></div>
     </div>
   </div>
 </section>
@@ -305,19 +321,10 @@
   </div>
 </section>
 
-<!-- ============ ACKNOWLEDGMENT LOGOS  ============ -->
-<section class="ack">
-  <div class="wrap ack-row">
-    <img src="logo-moe.svg" alt="Ministry of Education, Government of India">
-    <img src="logo-iitd.png" alt="Indian Institute of Technology Delhi">
-    <img src="logo-sparc.png" alt="SPARC — Scheme for Promotion of Academic and Research Collaboration">
-    <img src="logo-purdue.jpg" alt="Purdue University">
-  </div>
-</section>
-
 <!-- ============ FOOTER ============ -->
 <footer>
-  <p>3rd International Symposium on Microbiomes for Climate Resilient Agriculture &middot; 20 February 2027 &middot; IIT Delhi</p>
+  <p>Sponsored by the SPARC scheme, Ministry of Education, Government of India.</p>
+  <p style="margin-top:8px;opacity:.85">3rd International Symposium on Microbiomes for Climate Resilient Agriculture &middot; 20 February 2027 &middot; IIT Delhi</p>
 </footer>
 
 <script>
