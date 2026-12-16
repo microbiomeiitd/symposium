@@ -62,8 +62,10 @@
   /* ---------- Hero (with faint IITD campus photo behind) ---------- */
   .hero{position:relative;overflow:hidden;text-align:center;padding:64px 20px 72px;
         background:linear-gradient(160deg,var(--leaf),#fff 60%,var(--sand))}
-  .hero::before{content:"";position:absolute;inset:0;
-        background:url("iitd-bg.jpg") center/cover no-repeat;opacity:.13;z-index:0}
+  .hero::before{content:"";position:absolute;left:0;right:0;top:-18%;height:136%;
+        background:url("iitd-bg.jpg") center/cover no-repeat;opacity:.13;z-index:0;
+        transform:translateY(var(--hero-shift,0px));will-change:transform}
+  @media(prefers-reduced-motion:reduce){ .hero::before{transform:none} }
   .hero > *{position:relative;z-index:1}
   .hero img.logo{width:190px;height:190px;margin:0 auto 24px;border-radius:50%;
         box-shadow:var(--shadow)}
@@ -78,7 +80,7 @@
   .btn.alt:hover{background:var(--leaf);color:var(--green-dark)}
 
   /* ---------- About ---------- */
-  .about p{max-width:780px;margin:0 auto 16px;color:#33433a;text-align:center}
+  .about p{max-width:780px;margin:0 auto 16px;color:#33433a;text-align:center;font-size:1.1rem}
 
   /* ---------- Themes ---------- */
   .leaf-bg{background:var(--leaf)}
@@ -112,7 +114,7 @@
   .venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
   .venue-grid iframe{width:100%;height:300px;border:0;border-radius:var(--radius);box-shadow:var(--shadow)}
   .venue-grid h3{color:var(--green-dark);margin-bottom:10px;font-size:1.3rem}
-  .venue-grid p{color:#33433a;margin-bottom:10px}
+  .venue-grid p{color:#33433a;margin-bottom:10px;font-size:1.1rem}
 
   /* ---------- Contact ---------- */
   .contact{background:var(--sand);text-align:center}
@@ -192,8 +194,7 @@
 <!-- ============ THEMES ============ -->
 <section class="leaf-bg" id="themes">
   <div class="wrap">
-    <h2>Themes</h2>
-    <p class="sub">Five focus areas, from the mechanistic to the applied.</p>
+    <h2 style="margin-bottom:36px">Themes</h2>
     <div class="themes-grid">
       <div class="theme-card"><img src="theme1.jpg" alt="Mechanistics of plant growth promotion by microbiomes"></div>
       <div class="theme-card"><img src="theme2.jpg" alt="Phyto-microbiome engineering"></div>
@@ -237,16 +238,13 @@
 
 <!-- ============ SCHEDULE ============ -->
 <section class="leaf-bg" id="schedule">
-  <div class="wrap">
+  <div class="wrap" style="text-align:center">
     <h2>Schedule</h2>
     <!-- [DEADLINE] -->
-    <p class="sub">Deadline for abstract submission &amp; registration fee payment: <strong>11 January 2027</strong></p>
-    <div class="card" style="max-width:460px;margin:0 auto">
-      <h3>&#128197; Full Schedule</h3>
-      <p>The tentative programme for the day is available as a document.</p>
-      <!-- [SCHEDULE-LINK] set the Google Doc to "Anyone with the link - Viewer" -->
-      <a class="btn alt" href="https://docs.google.com/document/d/1ja6Oz-az8i9LqQIkNdw4_dMi72bM60jX/preview" target="_blank" rel="noopener">View Full Schedule</a>
-    </div>
+    <p style="color:#33433a;margin-bottom:10px;font-size:1.1rem">Deadline for abstract submission &amp; registration fee payment: <strong>11 January 2027</strong></p>
+    <p style="color:#33433a;margin-bottom:28px;font-size:1.1rem">The tentative programme for the day is available as a document.</p>
+    <!-- [SCHEDULE-LINK] set the Google Doc to "Anyone with the link - Viewer" -->
+    <a class="btn alt" href="https://docs.google.com/document/d/1ja6Oz-az8i9LqQIkNdw4_dMi72bM60jX/preview" target="_blank" rel="noopener">View Full Schedule</a>
   </div>
 </section>
 
@@ -295,6 +293,25 @@
   document.querySelectorAll('#menu a').forEach(function(a){
     a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
   });
+
+  // Subtle parallax: drift the hero photo as the page scrolls
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var ticking = false;
+    function update(){
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y < hero.offsetHeight) {           // only while the hero is on screen
+        hero.style.setProperty('--hero-shift', (y * 0.25) + 'px');
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if (!ticking){ window.requestAnimationFrame(update); ticking = true; }
+    }, {passive:true});
+    update();
+  })();
 </script>
 </body>
 </html>
