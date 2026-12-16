@@ -6,20 +6,6 @@
 <title>3rd International Symposium on Microbiomes for Climate Resilient Agriculture</title>
 <meta name="description" content="3rd International Symposium on Microbiomes for Climate Resilient Agriculture — 20 February 2027, IIT Delhi.">
 
-<!--
-================================================================
-  EDIT ME  —  everything you'll likely change is listed here.
-  Search the file for each tag in [brackets] to find the spot.
-================================================================
-  [REG-LINK]      Google Form registration URL
-  [SCHEDULE-LINK] Google Doc schedule URL  (set the doc's sharing to
-                  "Anyone with the link -> Viewer", or visitors get blocked)
-  [EMAIL]         Contact email address
-  [DEADLINE]      Abstract / registration deadline
-  [SPEAKER-*]     Speaker names & affiliations
-  [ABOUT]         About-the-symposium text
-================================================================
--->
 
 <style>
   :root{
@@ -110,6 +96,22 @@
   .card h3{font-size:1.3rem;color:var(--green-dark);margin-bottom:10px}
   .card p{color:var(--muted);margin-bottom:22px}
 
+  /* ---------- Important Dates & Schedule bubbles ---------- */
+  .date-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .bubble{background:var(--leaf);border:1px solid #dcefe3;border-radius:var(--radius);
+       padding:32px 28px;text-align:center}
+  .bubble h2{margin-bottom:18px}
+  .bubble p{color:#33433a;font-size:1.08rem;margin-bottom:12px}
+  .bubble .btn{margin-top:10px}
+
+  /* ---------- Fees ---------- */
+  .fees-table{max-width:540px;margin:0 auto;width:100%;border-collapse:collapse;
+       background:#fff;border:1px solid #eef3ef;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .fees-table td{padding:15px 22px;border-bottom:1px solid #eef3ef;font-size:1.08rem;color:#33433a}
+  .fees-table tr:last-child td{border-bottom:0}
+  .fees-table td.amt{text-align:right;font-weight:700;color:var(--green-dark);white-space:nowrap}
+  .fees-note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:16px}
+
   /* ---------- Venue ---------- */
   .venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
   .venue-grid iframe{width:100%;height:300px;border:0;border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -132,7 +134,7 @@
   /* ---------- Responsive ---------- */
   @media(max-width:820px){
     .grid4{grid-template-columns:repeat(2,1fr)}
-    .cards,.venue-grid{grid-template-columns:1fr}
+    .cards,.venue-grid,.date-grid{grid-template-columns:1fr}
     nav ul{display:none;position:absolute;top:58px;right:0;left:0;background:#fff;
        flex-direction:column;gap:0;border-bottom:1px solid #e7efe9;padding:8px 0}
     nav ul.open{display:flex}
@@ -158,10 +160,11 @@
     <nav>
       <ul id="menu">
         <li><a href="#top">Home</a></li>
-        <li><a href="#about">About</a></li>
         <li><a href="#themes">Themes</a></li>
         <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#schedule">Dates</a></li>
         <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#fees">Register</a></li>
         <li><a href="#venue">Venue</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -187,7 +190,9 @@
     <h2>About the Symposium</h2>
     <!-- [ABOUT] -->
     <p>Microbiomes play a vital role in mitigating the impacts of climate change on agriculture by enhancing soil health, promoting plant growth, and improving crop resilience to environmental stresses.</p>
-    <p>The 3rd International Symposium on Microbes for Climate-Resilient Agriculture will bring together researchers and experts to share recent advances, exchange scientific insights, and explore emerging research directions through a series of talks, interactive discussions, and poster presentations. The symposium aims to foster scientific exchange and encourage collaborative approaches towards harnessing microbial potential for climate-resilient agriculture.</p>
+    <p>The 3rd International Symposium on Microbes for Climate-Resilient Agriculture will bring together researchers and experts to share recent advances, exchange scientific insights,
+    and explore emerging research directions through a series of talks, interactive discussions, and poster presentations. The symposium aims to foster scientific exchange and encourage
+    collaborative approaches towards harnessing microbial potential for climate-resilient agriculture.</p>
   </div>
 </section>
 
@@ -236,20 +241,46 @@
   </div>
 </section>
 
-<!-- ============ SCHEDULE ============ -->
-<section class="leaf-bg" id="schedule">
-  <div class="wrap" style="text-align:center">
-    <h2>Schedule</h2>
-    <!-- [DEADLINE] -->
-    <p style="color:#33433a;margin-bottom:10px;font-size:1.1rem">Deadline for abstract submission &amp; registration fee payment: <strong>11 January 2027</strong></p>
-    <p style="color:#33433a;margin-bottom:28px;font-size:1.1rem">The tentative programme for the day is available as a document.</p>
-    <!-- [SCHEDULE-LINK] set the Google Doc to "Anyone with the link - Viewer" -->
-    <a class="btn alt" href="https://docs.google.com/document/d/1ja6Oz-az8i9LqQIkNdw4_dMi72bM60jX/preview" target="_blank" rel="noopener">View Full Schedule</a>
+<!-- ============ IMPORTANT DATES & SCHEDULE ============ -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="date-grid">
+      <div class="bubble">
+        <h2>Important Dates</h2>
+        <!-- [DEADLINE] -->
+        <p>Abstract submission &amp; registration fee payment:<br><strong>11 January 2027</strong></p>
+        <p>Paper presentation format to be informed by:<br><strong>15 January 2027</strong></p>
+      </div>
+      <div class="bubble">
+        <h2>Schedule</h2>
+        <p>The tentative programme for the day is available as a document.</p>
+        <!-- [SCHEDULE-LINK] set the Google Doc to "Anyone with the link - Viewer" -->
+        <a class="btn alt" href="https://docs.google.com/document/d/1ja6Oz-az8i9LqQIkNdw4_dMi72bM60jX/preview" target="_blank" rel="noopener">View Full Schedule</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTRATION FEES ============ -->
+<section id="fees">
+  <div class="wrap">
+    <h2>Registration Fees</h2>
+    <table class="fees-table">
+      <tr><td>Students, JRF &amp; SRF</td><td class="amt">&#8377;590</td></tr>
+      <tr><td>Postdocs</td><td class="amt">&#8377;944</td></tr>
+      <tr><td>Faculty / Scientists</td><td class="amt">&#8377;2,360</td></tr>
+      <tr><td>Industry</td><td class="amt">&#8377;5,900</td></tr>
+    </table>
+    <p class="fees-note">All amounts are inclusive of 18% GST.</p>
+    <div style="text-align:center;margin-top:28px">
+      <!-- [REG-LINK] -->
+      <a class="btn" href="https://docs.google.com/forms/d/1UjJvJ7rifmGLoASjk3Tf9CO2vkNWWTzqJfYhN_XWItw/viewform" target="_blank" rel="noopener">Register Now</a>
+    </div>
   </div>
 </section>
 
 <!-- ============ VENUE ============ -->
-<section id="venue">
+<section class="leaf-bg" id="venue">
   <div class="wrap">
     <h2>Venue</h2>
     <p class="sub">Indian Institute of Technology Delhi</p>
@@ -274,7 +305,7 @@
   </div>
 </section>
 
-<!-- ============ PARTNER LOGOS (subtle acknowledgement) ============ -->
+<!-- ============ ACKNOWLEDGMENT LOGOS  ============ -->
 <section class="ack">
   <div class="wrap ack-row">
     <img src="logo-moe.svg" alt="Ministry of Education, Government of India">
